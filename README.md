@@ -17,8 +17,22 @@ bun install
 bun run dev
 bun run test
 bun run lint
+bun run typecheck
 bun run build
 ```
+
+## CI and deploy
+
+GitHub Actions runs lint, typecheck, unit tests and a production build smoke test on every pull request. On `main` it also builds an arm64 image and publishes `ghcr.io/<owner>/stationharbor:sha-<commit>` once those checks pass. Nothing is built on the server.
+
+On the server, from the main checkout (one-time: `docker login ghcr.io`):
+
+```bash
+./scripts/deploy.sh --wait            # pull main, wait for its image, deploy, wait for /api/health
+./scripts/deploy.sh --rollback        # put the previous image back (or pass a rollback-deploy-* tag)
+```
+
+The deploy script tags the running image `stationharbor:rollback-deploy-<time>` before switching and keeps the five newest. The server stores no data, so there is no database snapshot step.
 
 ## Radio data and playback limits
 
