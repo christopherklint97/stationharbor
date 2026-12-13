@@ -34,6 +34,8 @@ On the server, from the main checkout (one-time: `docker login ghcr.io`):
 
 The deploy script tags the running image `stationharbor:rollback-deploy-<time>` before switching and keeps the five newest. The server stores no data, so there is no database snapshot step.
 
+The container publishes port 3004 on `127.0.0.1` only. Expose it to other devices through a reverse proxy on the host (for example `tailscale serve`), not by publishing it on all interfaces.
+
 ## Radio data and playback limits
 
 Station metadata comes from Radio Browser, a community-run service. Directory availability, stream availability, current programmes, and sports rights are not guaranteed. Compatible duplicate sources are grouped and ranked automatically. This self-hosted deployment has a narrowly validated relay for HTTP-only directory streams; direct HTTPS remains preferred.

@@ -20,7 +20,9 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    # Loopback only. Clients on other machines reach the app through a reverse proxy on the
+    # host (for example Tailscale Serve), never through a port open on every interface.
     ports:
-      - "0.0.0.0:3004:3000"
+      - "127.0.0.1:3004:3000"
     environment:
       NODE_ENV: production
