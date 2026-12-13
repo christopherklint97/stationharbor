@@ -2,7 +2,7 @@
 # Built by CI (.github/workflows/ci.yml) and pushed as ghcr.io/<owner>/stationharbor:sha-<commit>;
 # scripts/deploy.sh pulls it. Dependencies are installed before the source is copied so the
 # dependency layers survive source-only changes.
-FROM oven/bun:1.4.0 AS base
+FROM oven/bun:1.4 AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
@@ -13,7 +13,8 @@ RUN --mount=type=cache,target=/root/.bun/install/cache,sharing=locked \
 
 FROM dependencies AS build
 COPY . .
-RUN bun run build
+# .next/cache is build-time only (compiler cache); keep it out of the image.
+RUN bun run build && rm -rf .next/cache
 
 FROM base AS production-dependencies
 COPY package.json bun.lock ./
