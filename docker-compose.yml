@@ -1,5 +1,15 @@
 services:
   stationharbor:
+    # scripts/deploy.sh pulls the CI-built ghcr.io/<owner>/stationharbor:sha-<commit> image and
+    # tags it stationharbor:latest; `build` is only an emergency fallback (slow on the host):
+    # `docker compose build && docker compose up -d`.
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stationharbor:latest
+    pull_policy: never
+    container_name: stationharbor
+    restart: unless-stopped
     # Host capacity guardrails (16 September 2026 incident).
     cpus: "1.0"
     mem_limit: 768m
@@ -10,12 +20,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: stationharbor:latest
-    container_name: stationharbor
-    restart: unless-stopped
     ports:
       - "0.0.0.0:3004:3000"
     environment:
